@@ -1,6 +1,15 @@
 (function () {
   "use strict";
 
+  var tankVideos = document.querySelectorAll(".tank-video");
+  Array.prototype.forEach.call(tankVideos, function (video) {
+    video.addEventListener("play", function () {
+      Array.prototype.forEach.call(tankVideos, function (other) {
+        if (other !== video && !other.paused) other.pause();
+      });
+    });
+  });
+
   var display = document.getElementById("timer-display");
   var toggle = document.getElementById("timer-toggle");
   var reset = document.getElementById("timer-reset");
